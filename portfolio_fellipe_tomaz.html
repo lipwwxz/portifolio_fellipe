@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fellipe Tomaz · E-commerce & Vendas Digitais</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --accent: #f0b429;
+    --accent2: #e8764a;
+    --text: #f0ede8;
+    --muted: #8a8796;
+    --border: rgba(240,180,41,0.15);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+    position: relative;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,180,41,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(240,180,41,0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title span {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 480px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #0a0a0f;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(240,237,232,0.2);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .metric-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(240,180,41,0.35);
+  }
+
+  .metric-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .metric-card:hover::after { opacity: 1; }
+
+  .metric-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(240,180,41,0.08), rgba(232,118,74,0.05));
+  }
+
+  .metric-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .metric-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 600px;
+  }
+
+  /* SKILLS */
+  #habilidades {
+    background: var(--surface);
+  }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    margin-top: 4rem;
+    align-items: start;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .skill-item:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .skill-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .skill-name {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .tech-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem 1.4rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .tech-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(240,180,41,0.4);
+  }
+
+  .tech-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .tech-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .tech-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* EXPERIÊNCIA */
+  .exp-layout {
+    margin-top: 4rem;
+  }
+
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: start;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .exp-card:hover { border-color: rgba(240,180,41,0.3); }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(240,180,41,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .exp-company {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .exp-role {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    background: rgba(240,180,41,0.1);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .exp-achievements {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .exp-achievements li {
+    display: flex;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(240,237,232,0.8);
+  }
+
+  .exp-achievements li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* FORMAÇÃO */
+  #formacao {
+    background: var(--surface);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(240,180,41,0.35);
+  }
+
+  .edu-card.current::after {
+    content: 'Em andamento';
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    background: rgba(240,180,41,0.15);
+    color: var(--accent);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+
+  .edu-period {
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .edu-institution {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* SOBRE */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: rgba(240,237,232,0.75);
+    line-height: 1.85;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.3s;
+  }
+
+  .stat-row:hover { border-color: rgba(240,180,41,0.3); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 3rem;
+  }
+
+  .stat-info strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .stat-info span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* CONTATO */
+  #contato {
+    background: var(--surface);
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 4rem;
+    align-items: start;
+  }
+
+  .contact-info p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.88rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .contact-link-icon {
+    font-size: 1.1rem;
+    width: 2rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .contact-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-card-sub {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+  }
+
+  .interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tag {
+    background: rgba(240,180,41,0.08);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .skills-layout, .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .exp-card { grid-template-columns: 1fr; gap: 1.5rem; }
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+    .edu-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">F.T.</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Disponível para oportunidades</div>
+    <h1 class="hero-title">
+      Fellipe<br>
+      <span>Tomaz</span>
+    </h1>
+    <p class="hero-desc">
+      Especialista em E-commerce & Vendas Digitais. Análise de dados, gestão de operações e desenvolvimento web para impulsionar negócios online.
+    </p>
+    <div class="hero-cta">
+      <a href="#contato" class="btn-primary">Entrar em contato</a>
+      <a href="#experiencia" class="btn-outline">Ver experiência</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="metrics-grid">
+      <div class="metric-card featured">
+        <div class="metric-icon">📊</div>
+        <div class="metric-value">E-commerce</div>
+        <div class="metric-label">Operações & Vendas Digitais</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">📈</div>
+        <div class="metric-value">Excel</div>
+        <div class="metric-label">Avançado</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">🐍</div>
+        <div class="metric-value">Python</div>
+        <div class="metric-label">Desenvolvimento</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">🏢</div>
+        <div class="metric-value">Cia Hering</div>
+        <div class="metric-label">Experiência Administrativa</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">🎓</div>
+        <div class="metric-value">2026</div>
+        <div class="metric-label">Eng. Software · Uniasselvi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="about-layout">
+    <div class="about-text reveal">
+      <div class="section-label">Sobre mim</div>
+      <h2 class="section-title" style="margin-bottom:2rem;">Dados + Tecnologia para vender mais</h2>
+      <p>
+        Sou estudante de Engenharia de Software com foco em E-commerce e negócios digitais. Combino habilidades técnicas em análise de dados com interesse genuíno em operações de vendas online.
+      </p>
+      <p>
+        Na Cia Hering, desenvolvi experiência prática com planilhas de controle, relatórios com tabelas dinâmicas e organização de informações operacionais — competências diretamente aplicáveis à gestão de plataformas digitais.
+      </p>
+      <p>
+        Meu diferencial é a capacidade de entender tanto o lado técnico (desenvolvimento web, Python, automações) quanto o lado analítico (dados, indicadores, relatórios), unindo ambos para gerar resultados em ambientes de e-commerce.
+      </p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-row">
+        <div class="stat-num">1+</div>
+        <div class="stat-info">
+          <strong>Anos de experiência técnica</strong>
+          <span>Planilhas, dados e operações na Cia Hering</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">4+</div>
+        <div class="stat-info">
+          <strong>Linguagens & ferramentas</strong>
+          <span>Python, HTML, CSS, JavaScript</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">18</div>
+        <div class="stat-info">
+          <strong>Anos de idade</strong>
+          <span>Nascido em 21/01/2008 — em início de carreira</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">∞</div>
+        <div class="stat-info">
+          <strong>Vontade de aprender</strong>
+          <span>Facilidade com novas tecnologias e sistemas digitais</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="section-label reveal">Competências</div>
+  <h2 class="section-title reveal">Ferramentas & Habilidades</h2>
+  <div class="skills-layout">
+    <div class="skills-list reveal">
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Excel Avançado (tabelas dinâmicas, gráficos)</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Google Sheets, Docs e Drive</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Análise de dados e relatórios</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Controle de estoque e indicadores</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Gestão de operações de e-commerce</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Trabalho em equipe e adaptabilidade</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Organização de documentos operacionais</span>
+      </div>
+    </div>
+    <div class="tech-grid reveal">
+      <div class="tech-card">
+        <span class="tech-icon">🐍</span>
+        <div class="tech-name">Python</div>
+        <div class="tech-desc">Automações, scripts de dados e análise</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🌐</span>
+        <div class="tech-name">HTML & CSS</div>
+        <div class="tech-desc">Desenvolvimento e estilização de páginas web</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">⚡</span>
+        <div class="tech-name">JavaScript</div>
+        <div class="tech-desc">Interatividade e funcionalidades web</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">📊</span>
+        <div class="tech-name">Excel / Sheets</div>
+        <div class="tech-desc">Dashboards, filtros e tabelas dinâmicas</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🗂️</span>
+        <div class="tech-name">Google Drive</div>
+        <div class="tech-desc">Organização e colaboração em documentos</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🛒</span>
+        <div class="tech-name">E-commerce Ops</div>
+        <div class="tech-desc">Gestão de vendas online e plataformas digitais</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <div class="section-label reveal">Histórico Profissional</div>
+  <h2 class="section-title reveal">Experiência</h2>
+  <div class="exp-layout reveal" style="margin-top:3rem;">
+    <div class="exp-card">
+      <div>
+        <div class="exp-company">Cia Hering</div>
+        <div class="exp-role">Área Administrativa · Período Vespertino</div>
+        <div class="exp-badge">Blumenau, SC</div>
+      </div>
+      <ul class="exp-achievements">
+        <li>Elaboração e atualização de planilhas de controle no Excel para produção, estoque e indicadores operacionais.</li>
+        <li>Organização e padronização de documentos operacionais em Word e PDF, garantindo qualidade e rastreabilidade das informações.</li>
+        <li>Análise de dados e criação de relatórios gerenciais com tabelas dinâmicas, gráficos e filtros avançados.</li>
+        <li>Apoio no controle de informações e indicadores utilizados em processos operacionais da empresa.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FORMAÇÃO -->
+<section id="formacao">
+  <div class="section-label reveal">Educação</div>
+  <h2 class="section-title reveal">Formação Acadêmica</h2>
+  <div class="edu-grid">
+    <div class="edu-card current reveal">
+      <div class="edu-period">2026 – 2030</div>
+      <div class="edu-degree">Engenharia de Software</div>
+      <div class="edu-institution">Uniasselvi · Blumenau, SC</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-period">2023 – 2025</div>
+      <div class="edu-degree">Ensino Médio Técnico</div>
+      <div class="edu-institution">IFC · Blumenau, SC</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-label reveal">Vamos conversar</div>
+  <h2 class="section-title reveal">Entre em Contato</h2>
+  <div class="contact-layout">
+    <div class="contact-info reveal">
+      <p>
+        Estou em busca de oportunidades em e-commerce, análise de vendas online e gestão de operações digitais. Se sua empresa precisa de alguém que une habilidades técnicas com visão de negócio, vamos conversar!
+      </p>
+      <div class="contact-links">
+        <a class="contact-link" href="tel:+5547984727647">
+          <span class="contact-link-icon">📞</span>
+          <span>(47) 98472-7647</span>
+        </a>
+        <a class="contact-link" href="mailto:fellipetomaz947@gmail.com">
+          <span class="contact-link-icon">✉️</span>
+          <span>fellipetomaz947@gmail.com</span>
+        </a>
+        <div class="contact-link" style="cursor:default;">
+          <span class="contact-link-icon">📍</span>
+          <span>Rua Governador Jorge Lacerda, Blumenau – SC</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-card reveal">
+      <div class="contact-card-title">Buscando oportunidades em:</div>
+      <div class="contact-card-sub">Áreas de interesse e atuação</div>
+      <div class="interest-tags">
+        <span class="tag">Operações de E-commerce</span>
+        <span class="tag">Análise de Vendas Online</span>
+        <span class="tag">Gestão de Dados</span>
+        <span class="tag">Relatórios & Indicadores</span>
+        <span class="tag">Plataformas Digitais</span>
+        <span class="tag">Controle de Estoque</span>
+        <span class="tag">Automação de Processos</span>
+        <span class="tag">Desenvolvimento Web</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Fellipe Otávio Tomaz</div>
+  <p>© 2025 · Blumenau, SC · Disponível para novas oportunidades</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
